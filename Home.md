@@ -1,1 +1,1 @@
-Welcome to the linux-armada38x-pub wiki!
+= Armada 38x Yocto 1.6 (Daisy) Support
