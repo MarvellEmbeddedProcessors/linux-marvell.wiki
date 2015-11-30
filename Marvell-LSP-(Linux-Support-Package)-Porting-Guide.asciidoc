@@ -135,22 +135,131 @@ To configure the device tree for the SOHO switch, do the following:
 |forced_link_port_mask	  |Switch ports that are forced link up
 |mtu	                  |Switch MTU
 |smi_scan_mode	          |Switch SMI scan mode, encoded as follows:
-	0 = SMI auto scan mode, scan 0 or 0x10 base address to find the Quarter Deck (QD)
-	1 = SMI manual mode, use QD located at manually-defined base address
-	2 = SMI multi-address mode, use QD at base address and use indirect access
+
+		* 0 = SMI auto scan mode, scan 0 or 0x10 base address to find the Quarter Deck (QD)
+
+		* 1 = SMI manual mode, use QD located at manually-defined base address
+
+		* 2 = SMI multi-address mode, use QD at base address and use indirect access
 |qsgmii_module	          |Is a QSGMII module on the switch, 0 is no, 1 is yes
 |gephy_on_port            |Switch GE PHY ports bitmask
 |rgmiia_on_port        	  |Switch RGMII ports bitmask, generally these ports are uplink ports
 |switch_irq        	  |If the switch uses IRQ mode to report events, then switch_irq is valid and it is the switch IRQ number in the system; if PHY polling unit is enabled and IRQ is disabled, the switch_irq should be 0xffffffff(-1)
 |is_speed_2000	          |If the value is not zero, then the switch CPU port works in 2 Gbps mode
 |rgmii_rx_timing_delay    |RGMII receive timing control:
-	0 = default, there is no delay
-	1 = add delay to RXCLK for IND inputs when port is in RGMII mode
+
+		* 0 = default, there is no delay
+
+		* 1 = add delay to RXCLK for IND inputs when port is in RGMII mode
 |rgmii_tx_timing_delay    |RGMII transmit timing control:
-	0 = default, there is no delay
-	1 = add delay to GTXCLK for OUTD outputs when port is in RGMII mode
+
+		* 0 = default, there is no delay
+
+		* 1 = add delay to GTXCLK for OUTD outputs when port is in RGMII mode
 |========================
 
 === Ethernet Configuration
+The following example enables the switch with the default settings:
+----
+switch {
+		status = "okay";
+       }
+ethernet@70000 {
+		status = "okay";
+		phy = <&phy0>;
+		phy-mode = "rgmii";
+               };
+ethernet@30000 {
+		status = "okay";
+		phy = <&phy1>;
+		phy-mode = "rgmii";
+               };
+mdio {
+	phy0: ethernet-phy@0 
+        {
+		reg = <999>;
+	};
+	phy1: ethernet-phy@1 
+        {
+		reg = <999>;
+	};
+     };
+----
+The following is sample code that configures an Ethernet port with SGMII and with no PHY connected to the MAC.
+Each Ethernet unit is configured by an *Ethernet* node and corresponding *PHY* node, as shown below:
+----
+ethernet@30000 {
+			status = "okay";
+			phy = <&phy1>;
+			phy-mode = "sgmii";
+		};
+----
+----
+phy1: ethernet-phy@1 {
+			reg = <999>;
+  	             };
+ethernet node:
+----
+Tables below describe the Ethernet variables:
+
+*Ethernet Variables:*
+[options="header"]
+[cols="3"]
+|========================
+|Property                 |Description                                                      |Possible Values
+|status                   |Port status                                                      |“okay” or “disabled”
+|phy                      |The phandle for the PHY connected to this Ethernet controller    |
+|phy-mode                 |Mode of the PHY connected to the Ethernet controller             |“sgmii” or “rgmii”
+|========================
+
+*PHY Variables:*
+[options="header"]
+[cols="3"]
+|========================
+|Property                 |Description                   |Possible Values
+|reg                      |The ID number for the PHY     |Usually small integer number, and 999 if no PHY is connected to the Ethernet port
+|========================
+The complete information is available in the following folders:
+
+* Ethernet:
+*Documentation/devicetree/bindings/marvell.txt*
+
+* PHY:
+*Documentation/devicetree/bindings/net/phy.txt*
 
 === Enabling NAND Flash
+The following is an example of enabling the NAND Flash:
+*NAND Flash Settings*:
+----
+nfc: nand@d0000 {
+			#address-cells = <1>;
+			#size-cells = <1>;
+			clock-frequency = <200000000>;
+
+			nfc,nfc-mode  = "normal";	/* normal or ganged */
+			nfc,nfc-dma   = <0>;		/* 0 for no, 1 for dma */
+			nfc,nfc-width = <8>;
+			nfc,ecc-type  = <1>;		/* 4 bit */
+			nfc,num-cs    = <1>;
+
+			mtd0@00000000 {
+				label = "U-Boot";
+				reg = <0x00000000 0x00600000>;
+				read-only;
+			};
+
+			mtd1@00080000 {
+				label = "uImage";
+				reg = <0x00600000 0x00400000>;
+				read-only;
+			};
+
+			mtd2@00140000 {
+				label = "Root";
+				reg = <0x00a00000 0x3f600000>;
+			};
+		};
+----
+Verify that the NAND device ID is defined in the *nand_ids.c* file that is located in the *drivers/mtd/nand/directory*
+(refer to the U-Boot Porting Guide, paragraph "Adding Support for a New NAND Device").
+Complete information is available in the folder: *Documentation/devicetree/bindings/mtd/mvebu_nfc.txt*.
