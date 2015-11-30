@@ -28,10 +28,93 @@ Complete information is available in the folder: *Documentation/devicetree/bindi
 *NOTE*: It is important to remove the irrelevant nodes after updating the relevant nodes.
 
 === USB3 VBUS Regulator Settings
+There are two ways to connect the VBUS control: via CPU GPIO or IO Expander. The following are the device tree configurations for each mode:
+
+* *Expander mode* connected via MPP2/3 connected to NXP IO Expander (pca953X):
+----
+i2c0: i2c@11000 {
+                  pinctrl-names = "default";
+                  pinctrl-0 = <&i2c0_pins>;
+                  expander1: pca9555@21 
+                         {
+                           compatible = "nxp,pca9555";
+                           pinctrl-names = "default";
+                           gpio-controller;
+                           #gpio-cells = <2>;
+                           reg = <0x21>;
+                          };
+                   };
+pinctrl {
+         i2c0_pins: i2c-pins-0 
+             {
+               marvell,pins = "mpp2", "mpp3";
+               marvell,function = "i2c0";
+             };
+        };
+usb3_phy_exp1: usb3-phy-exp1 
+        {
+          status = "disabled";
+          compatible = "usb-nop-xceiv";
+          vcc-supply = <&reg_usb3_vbus_exp1>;
+         };
+reg_usb3_vbus_exp1: usb3-vbus-exp1 
+        {
+          status = "disabled";
+          compatible = "regulator-fixed";
+          regulator-name = "usb3-vbus";
+          regulator-min-microvolt = <5000000>;
+          regulator-max-microvolt = <5000000>;
+          enable-active-high;
+          regulator-always-on;
+          gpio = <&expander1 15 GPIO_ACTIVE_HIGH>;
+       };
+----
+
+* *IO Expander mode* connected via CPU MPP44:
+----
+pinctrl {
+          xhci0_vbus_pins: xhci0-vbus-pins 
+                {
+                  marvell,pins = "mpp44";
+                  marvell,function = "gpio";
+                };
+        };
+/* usb3 vbus controlled via gpio pin */
+usb3_phy_gpio: usb3-phy-gpio 
+          {
+            status = "disabled";
+            compatible = "usb-nop-xceiv";
+            vcc-supply = <&reg_usb3_vbus_gpio>;
+          };
+reg_usb3_vbus_gpio: usb3-vbus-gpio 
+          {
+            status = "disabled";
+            compatible = "regulator-fixed";
+            pinctrl-names = "default";
+            pinctrl-0 = <&xhci0_vbus_pins>;
+            regulator-name = "xhci0-vbus";
+            regulator-min-microvolt = <5000000>;
+            regulator-max-microvolt = <5000000>;
+            enable-active-high;
+            regulator-always-on;
+            gpio = <&gpio1 12 GPIO_ACTIVE_HIGH>;
+          };
+----
 
 === UART Settings
+The following is an example for enabling serial port #0, with 200MHz clock reference. To enable serial port #1, enable the node named *serial@12100*.
+----
+serial@12000 {
+		clock-frequency = <200000000>;
+		status = "okay";
+	     };
+----
+Complete information is available in the folder: *Documentation/devicetree/bindings*.
 
 === SOHO Switch
+To configure the device tree for the SOHO switch, do the following:
+. Disable the ETH ports PHY register (set eth ports’ phyreg to 999, which means there is no PHY connected in the corresponding ETH port). 
+. Update the switch node in the DT according to the following node properties:
 
 === Ethernet Configuration
 
