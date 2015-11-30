@@ -113,8 +113,43 @@ Complete information is available in the folder: *Documentation/devicetree/bindi
 
 === SOHO Switch
 To configure the device tree for the SOHO switch, do the following:
-. Disable the ETH ports PHY register (set eth ports’ phyreg to 999, which means there is no PHY connected in the corresponding ETH port). 
-. Update the switch node in the DT according to the following node properties:
+
+1. Disable the ETH ports PHY register (set eth ports’ phyreg to 999, which means there is no PHY connected in the corresponding ETH port).
+
+2. Update the switch node in the DT according to the following node properties:
+
+*Device Tree Configuration*
+[options="header"]
+[cols="2"]
+|========================
+|Field                    |Description
+|compatible               |Set to "marvell,mv_switch"
+|status                   |Set to "disabled" or "okay" 
+|index                    |Switch index, generally this is zero since systems usually only have a single switch
+|phy_addr                 |SMI PHY address to access switch
+|gbe_port                 |SoC GBE port to which switch uplink port is connected 
+|cpuPort                  |Switch port to which SoC CPU is connected
+|vid                      |Switch default DB number
+|port_mask                |Switch port mask, if bitn is 1, then the n switch port is valid in physical
+|connected_port_mask      |Switch ports that are being used
+|forced_link_port_mask	  |Switch ports that are forced link up
+|mtu	                  |Switch MTU
+|smi_scan_mode	          |Switch SMI scan mode, encoded as follows:
+	0 = SMI auto scan mode, scan 0 or 0x10 base address to find the Quarter Deck (QD)
+	1 = SMI manual mode, use QD located at manually-defined base address
+	2 = SMI multi-address mode, use QD at base address and use indirect access
+|qsgmii_module	          |Is a QSGMII module on the switch, 0 is no, 1 is yes
+|gephy_on_port            |Switch GE PHY ports bitmask
+|rgmiia_on_port        	  |Switch RGMII ports bitmask, generally these ports are uplink ports
+|switch_irq        	  |If the switch uses IRQ mode to report events, then switch_irq is valid and it is the switch IRQ number in the system; if PHY polling unit is enabled and IRQ is disabled, the switch_irq should be 0xffffffff(-1)
+|is_speed_2000	          |If the value is not zero, then the switch CPU port works in 2 Gbps mode
+|rgmii_rx_timing_delay    |RGMII receive timing control:
+	0 = default, there is no delay
+	1 = add delay to RXCLK for IND inputs when port is in RGMII mode
+|rgmii_tx_timing_delay    |RGMII transmit timing control:
+	0 = default, there is no delay
+	1 = add delay to GTXCLK for OUTD outputs when port is in RGMII mode
+|========================
 
 === Ethernet Configuration
 
