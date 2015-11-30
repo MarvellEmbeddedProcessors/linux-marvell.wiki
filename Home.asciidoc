@@ -1,2 +1,1 @@
-= Armada 38x Yocto 1.6 Daisy
-= Linux Support
+= Armada 38x Yocto 1.6 (Daisy) - Linux Support
