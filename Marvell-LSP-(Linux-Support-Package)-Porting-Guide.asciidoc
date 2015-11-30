@@ -1,0 +1,38 @@
+=== General
+Marvell provides the Linux Support Package (LSP) as a patch on top of the Vanilla Kernel version 3.10, 3.14 or later, which can be downloaded from www.kernel.org. 
+This section describes the Linux-specific changes that are required, to support a new customer board.
+
+=== Device Tree File Preparations
+Create a new *dts* file for the new board based on the matching armada-385-db.dts located at: *arch/arm/boot/dts/*
+
+=== Device Tree Modifications
+Update the relevant nodes in the *dts* file according to the board settings.
+Use the *status* variable of every node to enable or disable the unit.
+
+For example, DT nodes for I2C#0, enabled, based on 0x11000, with clock = 100000, and I2C#1, disabled, based on 0x11100, with clock = 100KHz.
+
+----
+Enable i2c #0: 			
+	i2c0: i2c@11000 {
+		status = "okay";
+		clock-frequency = <100000>;
+	};
+Disable i2c #1: 
+	i2c1: i2c@11100 {
+		status = "disabled";
+		clock-frequency = <100000>;
+	};
+----
+Complete information is available in the folder: *Documentation/devicetree/bindings/i2c/i2c-mv64xxx.txt*.
+
+*NOTE*: It is important to remove the irrelevant nodes after updating the relevant nodes.
+
+=== USB3 VBUS Regulator Settings
+
+=== UART Settings
+
+=== SOHO Switch
+
+=== Ethernet Configuration
+
+=== Enabling NAND Flash

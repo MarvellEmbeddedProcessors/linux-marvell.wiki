@@ -1,2 +1,0 @@
-Marvell U-Boot and Linux packages include pre-defined support for 2 customer boards.
-The requested board is selected at U-Boot compile time, and this selection is passed to Linux at runtime boot sequence by U-Boot. (There is no need to select requested board at Linux).
