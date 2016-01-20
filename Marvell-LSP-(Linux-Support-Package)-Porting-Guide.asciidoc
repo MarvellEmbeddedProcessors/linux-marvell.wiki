@@ -1,5 +1,5 @@
-Armada 38x
-==============================
+Marvell LSP (Linux Support Package) Porting Guide
+=================================================
 :toc:
 :toc-placement: preamble
 :toclevels: 1
