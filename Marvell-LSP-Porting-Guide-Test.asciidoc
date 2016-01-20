@@ -1,21 +1,3 @@
-Table of Contents
-=================
-
-    * [    };](#----)
-    * [* <em>Expander mode</em> connected via MPP2/3 connected to NXP IO Expander (pca953X):](#-expander-mode-connected-via-mpp23-connected-to-nxp-io-expander-pca953x)
-    * [       };](#-------)
-    * [* <em>IO Expander mode</em> connected via CPU MPP44:](#-io-expander-mode-connected-via-cpu-mpp44)
-    * [          };](#----------)
-    * [The following is an example for enabling serial port #0, with 200MHz clock reference. To enable serial port #1, enable the node named <em>serial@12100</em>.](#the-following-is-an-example-for-enabling-serial-port-0-with-200mhz-clock-reference-to-enable-serial-port-1-enable-the-node-named-serial12100)
-    * [         };](#---------)
-    * [The following example enables the switch with the default settings:](#the-following-example-enables-the-switch-with-the-default-settings)
-    * [     };](#-----)
-    * [Each Ethernet unit is configured by an <em>Ethernet</em> node and corresponding <em>PHY</em> node, as shown below:](#each-ethernet-unit-is-configured-by-an-ethernet-node-and-corresponding-phy-node-as-shown-below)
-    * [        };](#--------)
-    * [ethernet node:](#ethernet-node)
-    * [<em>NAND Flash Settings</em>:](#nand-flash-settings)
-
-
 === General
 Marvell provides the Linux Support Package (LSP) as a patch on top of the Vanilla Kernel version 3.10, 3.14 or later, which can be downloaded from www.kernel.org. 
 This section describes the Linux-specific changes that are required, to support a new customer board.
