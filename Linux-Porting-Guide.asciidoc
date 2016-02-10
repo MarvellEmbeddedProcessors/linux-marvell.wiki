@@ -9,8 +9,13 @@ Linux Porting Guide
 {empty}
 
 === General
-Marvell provides the Linux Support Package (LSP) as a patch on top of the Vanilla Kernel version 3.10, 3.14 or later, which can be downloaded from www.kernel.org. 
+Marvell provides the Linux Support Package (LSP) as a patch on top of the Vanilla Kernel version 3.10 or later, which can be downloaded from www.kernel.org. 
 This section describes the Linux-specific changes that are required, to support a new customer board.
+
+*NOTE*: The complete documentation for all drivers is available under the kernel's Documentation folder, for example:
+
+* CESA: *Documentation/devicetree/bindings/crypto/mvebu_cesa.txt*
+* USB: *Documentation/devicetree/bindings/usb/usb-xhci.txt*
 
 === Device Tree File Preparations
 Create a new *dts* file for the new board based on the matching armada-385-db.dts located at: *arch/arm/boot/dts/*
@@ -270,6 +275,6 @@ nfc: nand@d0000 {
 			};
 		};
 ----
-Verify that the NAND device ID is defined in the *nand_ids.c* file that is located in the *drivers/mtd/nand/directory*
+Verify that the NAND device ID is defined in the *nand_ids.c* file that is located in the *drivers/mtd/nand/* directory
 (refer to the U-Boot Porting Guide, paragraph "Adding Support for a New NAND Device").
 Complete information is available in the folder: *Documentation/devicetree/bindings/mtd/mvebu_nfc.txt*.
